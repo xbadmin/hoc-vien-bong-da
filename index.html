@@ -293,6 +293,9 @@ input[type=search],input[type=time]{font:inherit;color:var(--ink);background:var
 .cue.F{background:var(--pitch)}
 @media (max-width:420px){.hero h1{font-size:28px}.session h1{font-size:26px}}
 
+.pl-art.isvid{aspect-ratio:16/9;max-height:none;background:#000}
+.tag.vtag{background:var(--left-soft);color:var(--left)}
+
 </style>
 
 <div class="wrap">
@@ -1115,9 +1118,58 @@ function pitchSVG(sc){
   if(sc.B)h+=`<circle cx="${sc.B[0]}" cy="${sc.B[1]}" r="4.5" class="pb"/>`;
   return h+`</svg>`;
 }
+;
+/* Primary demo video per exercise (verified 01/12/2026: link exists via oEmbed, length from the watch page,
+   and plays when embedded on another site via the YouTube IFrame API).
+   [youtubeId, startSec|null, lengthSec, title, channel, backup [id, title, channel, lengthSec] | null] */
+const DEMO={
+scan:["Z5ZQp6bCf8Y",null,175,"Learn How Elite Players Scan - In 3 Minutes","5AMFootball",["RX4GYk-x2GM","Importance of Scanning | Midfielder Session","Training121",341]],
+firsttouch:["Xj8wx05SdHA",null,62,"Receiving the ball on the back foot | 1-2-1 coaching","Coach James Academy",["kaLe2YWsd9w","1to 1 Coaching - Receiving on the back foot to play forward","The Coaching Manual",127]],
+solotouch:["Xj8wx05SdHA",null,62,"Receiving the ball on the back foot | 1-2-1 coaching","Coach James Academy",null],
+wallpass:["4qNhAG5kphY",null,136,"3 Wall Passing Drills Kids Can Practice at Home","MVB F.C.",["DuFc-pgZCn0","Follow Along Soccer Wall Passing Drills for Beginners","Anytime Soccer Training",346]],
+closecontrol:["uclrmmsNBPU",null,51,"Soccer Drills: Dribbling Box Drill","DICK'S",["DVAxX41WBgQ","How to teach: Dribbling › Small touches","Prime Coaching Sport",70]],
+mastery:["Kb63N_78jIw",null,107,"Soccer skills at home - Toe taps, Foundations, Sole rolls","Arizona Sports Complex",["5BVomt4jiVY","Soccer Training For Beginners: 10 Key Ball Mastery Drills","SOCCSTER",229]],
+cuts:["yi7bSqDwH20",null,358,"Learn These THREE Moves To Change Direction Quickly","Beestera Soccer",null],
+turns:["P3qKoml63zg",null,228,"Skills: Drag Back, Cruyff Turn, Inside Hook and Outside Hook","Junior Hoops FC",["YpuAC0whCY4","How to do a Drag Back Turn","Football Skills Coach",117]],
+finishing:["U3JmkMLaclM",null,98,"How to Kick a Soccer Ball: Side Foot","SIKANA English",["_f9ZIh8ESn4","Beginner's guide to shooting | 5 BASIC TIPS","Unisport",247]],
+defending:["7i-N9aw6d9Y",null,284,"How To Defend A 1v1 In Football | Learn With The 3 P's!","Want The Ball",null],
+aerial:["AdzxLVnOZoY",null,253,"How to Control a Ball in the Air | Basics","AllAttack",["i2SmytfexDs","Ball Control: Aerial: Chest","Parent Soccer Coach",218]],
+offball:["eubyWq8v-F4",null,81,"Soccer Training - Checking and Receiving","Sportsy",["woe-x5Q2BbA","Why Kids Can't Get Open in Soccer (3 Mistakes and How to Fix Them)","Smarter Soccer Starts Here",239]],
+splitsquat:["la0pLPq-3A8",null,197,"How to do the perfect SPLIT SQUAT: technique and common mistakes","Get Exercise Confident",["-4LVK1crLSw","The ULTIMATE Bulgarian Split Squat Tutorial","Squat University",498]],
+slrdl:["6pEL3KxnlEo",null,22,"How to do a Single-Leg Romanian Deadlift","NASM",null],
+slsquat:["bfLZAmA4RiI",null,50,"Single Leg Sit To stand | Step-by-Step Tutorial","Physio Plus Fitness",["f2uaLLnM8v0","Single Leg Sit to Stand","Harris Health",100]],
+stepup:["WCFCdxzFBa4",null,171,"How to do the STEP UP: technique and common mistakes","Get Exercise Confident",["T7PT5nVHE6s","Step Up","Royal Free London NHS Foundation Trust",90]],
+glutebridge:["3NXv0Nany-Q",null,38,"Single Leg Glute Bridge","Orillia Sports Medicine And Rehabilitation",null],
+nordic:["3-4pKUhkzoQ",null,53,"Nordic Hamstring Curls for Beginners (In 1 Minute!)","Movement Project PT",["xJiyXM5EW8c","Nordic Hamstring Curl at Home","Apollo Performance Therapy",109]],
+copenhagen:["1NNqUQvMYGc",null,21,"Copenhagen Plank Progressions","[P]rehab",["bU8aazv5voo","Short Lever Copenhagen Plank Tutorial","Runna",30]],
+calf:["qPd73snQfUs",null,30,"Single-Leg Calf Raise (HSS)","Hospital for Special Surgery",["cKhu6uisEFw","Single Leg Deficit Bent-Knee Calf Raise","Good Vibes Physio",null]],
+tibialis:["dnxy5DhY0Ks",null,18,"Tibialis Raise (Against Wall)","Wellth Coaching",null],
+sideplank:["0M-erHBl48U",null,406,"Side Plank Tutorial - Proper Form + 5 Progressions","Heal Fit Physio",null],
+pallof:["LA6Uc5yIV1c",null,173,"How To Do a Pallof Press | Band & Cable Anti-Rotation Core Exercise","FITBODY with Julie Lohre",null],
+bandwalk:["rPTkrAJ6Fh4",null,23,"Lateral Monster Walks","Orillia Sports Medicine And Rehabilitation",null],
+slbalance:["Z9_ThjKQyOg",null,71,"Exercises with an Athletic Trainer: Single Leg Balance","Children's Hospital Colorado",["7SF7AYh2_Yw","Single Leg Balance Exercise","Coury & Buehler Physical Therapy",57]],
+landing:["lCxMeAhj8A0",null,176,"ACL Injury Prevention: Jumping and Landing Technique","Hospital for Special Surgery",null],
+pogo:["s_qM8NDHp1k",null,27,"Tips for the perfect Pogo","Health & High Performance",["j0nl5dWuqN4","Pogo Jumps Tutorial - Proper Form and Technique","Runna",28]],
+lateralbound:["4nTDP0G3nhc",null,40,"Lateral Bound with Stick","ken whittier",["7zi47B5sgsI","Lateral Bound and Stick","Breakaway Fitness & Performance LLC",40]],
+accel:["29mnTJoYaTU",null,156,"Quick-Step Standing Sprint Start | Acceleration Training","Simple Speed Coach",null],
+walldrill:["rZ2TpUc1I9M",null,48,"Simple wall drills to learn about sprint positions","ALTIS World",null],
+bandmarch:["GWl7Lqf-Lrs",null,23,"Banded Acceleration March","EF Performance",["VzmHV7qqIb8","Band Resisted Top Speed Sprint March","Simple Speed Coach",146]],
+decel:["CRIgM8L5ObM",null,49,"Athletic Agility Series - Deceleration Drills (STOP ON A DIME)","The Barefoot Sprinter",["yEqMUsv8jIQ","Deceleration Training (football)","7mlc",319]],
+rsa:["QkE4FLL167I",null,101,"Elite Soccer Fitness: Repeated Sprint Ability Drill","Code Football",["szDicoAjd1E","FFB Repeated Sprint Ability | Simple Football Conditioning Workout","FootballFitnessBootcamp",40]],
+wu11:["MXT3j1fv6D0",null,612,"FIFA 11+ Soccer Warm-Up","Children's Hospital of The King's Daughters (CHKD)",["X5YyunLZzBc","FIFA 11+ Injury Prevention Program","E3 Rehab",693]],
+wuMatch:["MXT3j1fv6D0",null,612,"FIFA 11+ Soccer Warm-Up","Children's Hospital of The King's Daughters (CHKD)",null],
+wu:["y3MkyXOCiRs",null,231,"Dynamic Warm Up for Football/Soccer","Sean Buckley",null],
+cool:["vPmMWP-gQs4",null,288,"The BEST Recovery Stretching Routine For Footballers","Prolific Soccer",["1ADAB7cGEpc","5 Minute Football Stretch Routine To Help Recovery","Soccer Supplement",326]],
+postmatch:["vPmMWP-gQs4",null,288,"The BEST Recovery Stretching Routine For Footballers","Prolific Soccer",null],
+recovery:["HUZimFZJZWU",null,152,"How to Do the 90/90 Switch for Hip Mobility","Alejandro Matias",["ElrpduJn92Y","Knee To Wall Exercise for Ankle Mobility","Dr. Jess Harvey",53]],
+mobility:["ElrpduJn92Y",null,53,"Knee To Wall Exercise for Ankle Mobility","Dr. Jess Harvey",["HUZimFZJZWU","How to Do the 90/90 Switch for Hip Mobility","Alejandro Matias",152]],
+mob5:["HUZimFZJZWU",null,152,"How to Do the 90/90 Switch for Hip Mobility","Alejandro Matias",null]
+};
+/* FIFA's own "11+" videos block playback outside YouTube: keep them as links only */
+VID.fifa11=VID.fifa11.filter(v=>!/RSJIp7e7fyY|rPugh9vf9Hg|dyeV-K5wmQA/.test(v[0])).concat(VID.fifa11.filter(v=>/RSJIp7e7fyY|rPugh9vf9Hg|dyeV-K5wmQA/.test(v[0])).map(v=>[v[0],v[1],v[2],v[3]+" Chỉ xem được trên YouTube."]));
 
 /* ============================== APP v2 ============================== */
-const VERSION="2.0";
+const VERSION="2.1";
 const IN_ART=!!(window.claude&&window.claude.use);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1370,7 +1422,7 @@ function vLib(){
     .sort((a,b)=>(EX[a].grp==="core"?0:1)-(EX[b].grp==="core"?0:1));
   h+=`<input type="search" id="libq" placeholder="Tìm bài tập…" value="${esc(libF.q)}" aria-label="Tìm bài tập"><div class="chips">${cats.map(c=>`<button class="chip" data-act="cat" data-v="${c[0]}" aria-pressed="${libF.cat===c[0]}">${c[1]}</button>`).join("")}</div>
   <label class="row small" style="gap:8px"><input type="checkbox" id="libown" ${libF.own?"checked":""}> Chỉ bài tôi tập được ngay (đủ dụng cụ, không gian, đã mở khoá)</label>
-  <p class="small muted">${list.length} bài</p><div class="lib">${list.map(k=>{const E=EX[k];const lock=(E.ms||1)>S.stage;return `<button class="ex" data-act="ex" data-id="${k}"><div class="art">${art(k)}</div><div class="row" style="gap:6px">${E.grp==="core"?'<span class="tag core">Cốt lõi</span>':""}${lock?`<span class="tag">Mở ở GĐ ${E.ms}</span>`:""}<span class="tag">${SPACE[E.space||"nho"].split(" ")[0]}</span></div><b>${esc(E.n)}</b><span class="en">${esc(E.en)} · ${CAT[E.cat]}</span></button>`;}).join("")}</div>`;
+  <p class="small muted">${list.length} bài</p><div class="lib">${list.map(k=>{const E=EX[k];const lock=(E.ms||1)>S.stage;return `<button class="ex" data-act="ex" data-id="${k}"><div class="art">${art(k)}</div><div class="row" style="gap:6px">${E.grp==="core"?'<span class="tag core">Cốt lõi</span>':""}${demoOf(k)?'<span class="tag vtag">▶ Video</span>':""}${lock?`<span class="tag">Mở ở GĐ ${E.ms}</span>`:""}<span class="tag">${SPACE[E.space||"nho"].split(" ")[0]}</span></div><b>${esc(E.n)}</b><span class="en">${esc(E.en)} · ${CAT[E.cat]}</span></button>`;}).join("")}</div>`;
   return h;
 }
 function vTac(){const best=Math.max(0,...S.quiz.filter(q=>q.n>=10).map(q=>q.pct));
@@ -1418,18 +1470,18 @@ function openSheet(html,cls){const r=$("#sheetRoot");r.innerHTML=`<div class="sh
 function closeSheet(){const v=$("#selfVid");if(v&&v.src)URL.revokeObjectURL(v.src);$("#sheetRoot").innerHTML="";}
 const sec=(t,b)=>`<div class="sec"><h3>${t}</h3>${b}</div>`;
 function ytId(u){const m=u.match(/[?&]v=([\w-]{11})/);return m?m[1]:null;}
-function videoBlock(vids,big){
-  if(!vids.length)return `<p class="muted small">Chưa có video đã kiểm chứng cho bài này. Hãy làm theo hình minh hoạ và các bước.</p>`;
-  const main=vids[0];const id=ytId(main[0]);
-  let h=IN_ART?"":`<div class="vframe" data-yt="${id}"><button class="vplay" data-act="ytplay" data-v="${id}">▶ Xem video ngay tại đây<span>${esc(main[1])} · ${esc(main[2])}${navigator.onLine?"":" · cần Internet"}</span></button></div>`;
-  h+=`<div class="vid">${vids.map((v,i)=>`<a href="${v[0]}" target="_blank" rel="noopener">${i===0?"★ ":"▶ "}${esc(v[1])}<span>${esc(v[2])} · ${esc(v[3])}</span></a>`).join("")}</div><p class="small muted">Link đã kiểm tra còn hoạt động ngày 30/11/2026. Chưa xác minh mốc thời gian trong video. Video tiếng Anh: chỉ cần xem tư thế, đối chiếu phần “Tư thế và nhịp”. Cần Internet.</p>`;
+function videoBlock(id){
+  const dm=demoOf(id);const more=((EX[id].vid||[]).flatMap(k=>VID[k]||[])).filter(v=>!dm||ytId(v[0])!==dm.id);const bk=typeof DEMO!=="undefined"&&DEMO[id]&&DEMO[id][5];
+  if(!dm)return `<p class="muted small">Chưa có video đã kiểm chứng cho bài này. Hãy làm theo hình minh hoạ và các bước.</p>`;
+  let h=IN_ART?"":`<div class="vframe">${navigator.onLine?ytFrame(dm,0):`<div class="vplay">Cần Internet để xem video</div>`}</div>`;
+  h+=`<div class="vid"><a href="${ytLink(dm)}" target="_blank" rel="noopener">★ ${esc(dm.t)}<span>${esc(dm.c)}${dm.sec?" · "+mmss(dm.sec)+" phút":""}${dm.start?" · bắt đầu ở "+mmss(dm.start):""} · mở trên YouTube</span></a>${bk?`<a href="https://www.youtube.com/watch?v=${bk[0]}" target="_blank" rel="noopener">▶ ${esc(bk[1])}<span>${esc(bk[2])}${bk[3]?" · "+mmss(bk[3])+" phút":""} · video dự phòng</span></a>`:""}${more.slice(0,2).map(v=>`<a href="${v[0]}" target="_blank" rel="noopener">▶ ${esc(v[1])}<span>${esc(v[2])} · ${esc(v[3])}</span></a>`).join("")}</div><p class="small muted">Video tiếng Anh: tắt tiếng cũng được, chỉ cần xem động tác rồi đối chiếu phần “Tư thế và nhịp” bên dưới. Link đã kiểm tra còn hoạt động. Cần Internet.</p>`;
   return h;
 }
 function exSheet(id){
   const E=EX[id];const vids=(E.vid||[]).flatMap(k=>VID[k]||[]);const i=E.d?dIdx(id,ctxFor()):0;const best=bestRes(id);
   let h=`<button class="x" data-act="closeSheet">Đóng</button><span class="rank">${esc(E.rank||"")} · ${CAT[E.cat]}${E.grp==="core"?" · Cốt lõi":""}</span><h2 style="margin-top:4px">${esc(E.n)}</h2><p class="muted small">${esc(E.en)}</p>`;
-  h+=`<div class="pl-art" style="margin-top:12px">${art(id,i>=1?"H":"")}</div><div class="row" style="margin-top:10px">${E.quiz?`<button class="btn" data-act="quiz" data-v="practice">Luyện tình huống</button>`:`<button class="btn" data-act="playOne" data-id="${id}">▶ Tập riêng bài này</button>`}${best!=null?`<span class="small">Kỷ lục: <b>${best}</b></span>`:""}</div>`;
-  h+=sec("Video mẫu",videoBlock(vids));
+  h+=`<div style="margin-top:12px">${E.quiz?"":videoBlock(id)}</div><div class="row" style="margin-top:10px">${E.quiz?`<button class="btn" data-act="quiz" data-v="practice">Luyện tình huống</button>`:`<button class="btn" data-act="playOne" data-id="${id}">▶ Tập riêng bài này</button>`}${best!=null?`<span class="small">Kỷ lục: <b>${best}</b></span>`:""}</div>`;
+  h+=sec("Hình minh hoạ",`<div class="pl-art">${art(id,i>=1?"H":"")}</div>`);
   h+=sec("Mục tiêu và lợi ích thực chiến",`<p>${esc(E.purpose)}</p>`);
   if(E.field)h+=sec("Dùng khi nào trong trận",`<p>${esc(E.field)}</p>`);
   h+=sec("Dụng cụ và không gian",`<p>${E.need&&E.need.length?E.need.map(k=>(EQUIP.find(e=>e[0]===k)||[k,k])[1]).join(", "):"Không cần dụng cụ"} · Không gian: ${SPACE[E.space||"nho"]}</p>${E.none?`<p><b>Thiếu dụng cụ hoặc chỗ:</b> ${esc(E.none)}</p>`:""}${E.band?`<p><b>Với dây kháng lực:</b> ${esc(E.band)}</p>`:""}${E.alt&&EX[E.alt]?`<p><b>Bài thay thế:</b> ${esc(EX[E.alt].n)}</p>`:""}`);
@@ -1534,12 +1586,12 @@ function flatten(ses){const steps=[];
     for(let s=1;s<=d.s;s++){sides.forEach((sd,si)=>{steps.push({k:d.w?"work":"reps",ex:b.ex,bi,secs:d.w||0,reps:d.r,cue:d.cue,ci:d.ci,sub:`Hiệp ${s}/${d.s}${sd?" · "+sd:""}${b.weak&&b.weak.weak?" · chỉ chân không thuận":""}`});if(sd&&si===0)steps.push({k:"rest",ex:b.ex,bi,secs:10,label:"Đổi bên"});});
       if(s<d.s)steps.push({k:"rest",ex:b.ex,bi,secs:d.rest,label:"Nghỉ"});}});
   return steps;}
-function startSession(ses){PL={ses,steps:flatten(ses),i:0,left:0,end:0,paused:false,t0:Date.now(),cueNext:0,res:{},easier:{},media:"art"};
-  $("#player").hidden=false;document.body.style.overflow="hidden";
+function startSession(ses){PL={ses,steps:flatten(ses),i:0,left:0,end:0,paused:false,t0:Date.now(),cueNext:0,res:{},easier:{},media:!IN_ART&&navigator.onLine?"vid":"art"};
+  $("#player").innerHTML="";$("#player").hidden=false;document.body.style.overflow="hidden";
   try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(w=>{if(PL)PL.wl=w;}).catch(()=>{});}catch(e){}
   enterStep();clearInterval(PL.iv);PL.iv=setInterval(tick,200);}
 function enterStep(){const st=PL.steps[PL.i];if(!st){finish();return;}PL.left=st.secs;PL.end=Date.now()+st.secs*1000;PL.cueNext=Date.now()+1500;PL.paused=false;
-  if(st.k==="work"||st.k==="reps")beep(880,.12);drawPlayer();
+  if(st.k==="work"||st.k==="reps")beep(880,.12);drawPlayer();const cb=$("#plCue");if(cb&&st.k!=="work")cb.hidden=true;
   if(st.k==="quiz"){const pool=SC.slice().sort(()=>Math.random()-0.5);QZ={mode:"practice",list:pool.slice(0,st.n),i:0,ok:0,times:[],ans:null,inPlayer:1};quizRender();}}
 function tick(){if(!PL||PL.paused||PL.done)return;const st=PL.steps[PL.i];if(!st||st.k==="reps"||st.k==="quiz")return;
   const left=(PL.end-Date.now())/1000,prev=Math.ceil(PL.left);PL.left=left;
@@ -1558,20 +1610,31 @@ function newCue(st){const r=a=>a[Math.floor(Math.random()*a.length)];let txt,cls
   const box=$("#plCue");if(box){box.className="cue "+cls;box.innerHTML=esc(txt)+(sub?`<small>${esc(sub)}</small>`:"");box.hidden=false;}}
 function drawPlayer(){
   const st=PL.steps[PL.i];const E=EX[st.ex];const tot=PL.steps.length,nb=PL.ses.blocks.length;const isRest=st.k==="rest"||st.k==="prep";
-  const blk=PL.ses.blocks[st.bi];const vids=(E.vid||[]).flatMap(k=>VID[k]||[]);const id0=vids.length?ytId(vids[0][0]):null;
-  const media=PL.media==="vid"&&id0&&!IN_ART?`<iframe src="https://www.youtube-nocookie.com/embed/${id0}?playsinline=1&rel=0" title="Video mẫu" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`:art(st.ex,blk.dose&&blk.dose.idx>=1?"H":"");
-  let h=`<div class="pl-top"><button class="btn sm ghost" data-act="plClose">Thoát</button><div class="prog"><i style="width:${PL.i/tot*100}%"></i></div><span class="small muted">Bài ${st.bi+1}/${nb}</span></div>
-  <div class="pl-body">${st.k==="quiz"?`<div id="plQuiz"></div>`:`<div class="pl-art">${media}${st.cue?`<div class="cue" id="plCue" hidden></div>`:""}</div>
-  ${(vids.length||E.pose||E.dg)?`<div class="seg small"><button aria-selected="${PL.media!=="vid"}" data-act="plmedia" data-v="art">Minh hoạ</button><button aria-selected="${PL.media==="vid"}" data-act="plmedia" data-v="vid" ${!vids.length?"disabled":""}>${IN_ART?"Video (mở YouTube)":"Video"}</button></div>`:""}`}
-  <div class="pl-name"><div class="phase" style="color:${isRest?"var(--pitch)":"var(--signal)"}">${st.k==="prep"?"Chuẩn bị":st.k==="rest"?esc(st.label):st.k==="reps"?"Làm "+st.reps+(st.reps===1?" lần chạy":" lần"):st.k==="quiz"?"Tư duy":"Tập"}${PL.easier[st.ex]?" · bản dễ hơn":""}</div><h2>${esc(st.k==="work"&&E.seq?st.label:E.n)}</h2><p class="sub">${esc(st.k==="prep"?(PL.steps[PL.i+1]||{}).sub||"":st.sub||"")}</p></div>`;
+  const blk=PL.ses.blocks[st.bi];const dm=demoOf(st.ex);
+  // media box is only rebuilt when the exercise or view changes, so the video keeps playing through sets and rests
+  const cueNow=st.cue&&st.k==="work";const showVid=PL.media==="vid"&&dm&&!IN_ART&&!cueNow&&st.k!=="quiz";
+  const mkey=st.k==="quiz"?"quiz"+PL.i:st.ex+"|"+(showVid?"v":"a")+"|"+(cueNow?"c":"");
+  if(!$("#plTop")){$("#player").innerHTML=`<div id="plTop"></div><div class="pl-body"><div id="plMedia"></div><div id="plInfo"></div></div><div class="pl-ctrl" id="plCtrl"></div>`;PL.mkey=null;}
+  if(PL.mkey!==mkey){PL.mkey=mkey;
+    $("#plMedia").innerHTML=st.k==="quiz"?`<div id="plQuiz"></div>`:`<div class="pl-art${showVid?" isvid":""}">${showVid?ytFrame(dm,1):art(st.ex,blk.dose&&blk.dose.idx>=1?"H":"")}${st.cue?`<div class="cue" id="plCue" hidden></div>`:""}</div>
+    ${dm||E.pose||E.dg?`<div class="seg small"><button aria-selected="${!showVid}" data-act="plmedia" data-v="art">${cueNow?"Tín hiệu":"Minh hoạ"}</button><button aria-selected="${showVid}" data-act="plmedia" data-v="vid" ${!dm||cueNow?"disabled":""}>${IN_ART?"Video (mở YouTube)":"Video mẫu"}</button></div>`:""}${cueNow&&dm&&!IN_ART?`<p class="small muted" style="text-align:center">Video mẫu hiện lại lúc nghỉ.</p>`:""}`;
+    document.querySelectorAll("#plMedia svg.pose").forEach(s=>drawPose(s,0));}
+  $("#plTop").innerHTML=`<div class="pl-top"><button class="btn sm ghost" data-act="plClose">Thoát</button><div class="prog"><i style="width:${PL.i/tot*100}%"></i></div><span class="small muted">Bài ${st.bi+1}/${nb}</span></div>`;
+  let h=`<div class="pl-name"><div class="phase" style="color:${isRest?"var(--pitch)":"var(--signal)"}">${st.k==="prep"?"Chuẩn bị":st.k==="rest"?esc(st.label):st.k==="reps"?"Làm "+st.reps+(st.reps===1?" lần chạy":" lần"):st.k==="quiz"?"Tư duy":"Tập"}${PL.easier[st.ex]?" · bản dễ hơn":""}</div><h2>${esc(st.k==="work"&&E.seq?st.label:E.n)}</h2><p class="sub">${esc(st.k==="prep"?(PL.steps[PL.i+1]||{}).sub||"":st.sub||"")}</p></div>`;
   if(st.k==="reps")h+=`<div class="clock">${PL.easier[st.ex]?Math.max(1,Math.round(st.reps*0.7)):st.reps}<span style="font-size:.35em"> lần</span></div>`;
   else if(st.k!=="quiz")h+=`<div class="clock ${isRest?"rest":""}" id="plClock">${mmss(PL.left)}</div>`;
   if(st.cue&&st.k==="work")h+=`<p class="small muted" style="text-align:center">${st.cue==="lrab"?"Đặt điện thoại sau lưng. Ngoái đầu đọc tín hiệu khi bóng rời tường.":"Tín hiệu hiện ở khung phía trên"+(S.sound?" và có âm báo.":".")}</p>`;
   if(st.k!=="quiz")h+=`<ul class="pl-cues">${(E.cues||[]).map(c=>`<li>${esc(c)}</li>`).join("")}</ul>`;
-  h+=`<div class="row pl-tools">${E.d&&!PL.easier[st.ex]&&st.k!=="quiz"?`<button class="btn sm ghost" data-act="pleasy">Dễ hơn</button>`:""}${E.res?`<button class="btn sm ghost" data-act="plres">Ghi kết quả${PL.res[st.ex]!=null?": "+PL.res[st.ex]:""}</button>`:""}<button class="btn sm ghost" data-act="ex" data-id="${st.ex}">Hướng dẫn chi tiết</button></div><div id="plResZone"></div></div>
-  <div class="pl-ctrl"><button class="btn ghost" data-act="plPrev">← Xem lại</button>${st.k==="reps"?`<button class="btn" data-act="plNext">✓ Xong hiệp</button>`:st.k==="quiz"?`<button class="btn" data-act="plNext">Tiếp</button>`:`<button class="btn ${PL.paused?"":"ghost"}" data-act="plPause">${PL.paused?"▶ Tiếp tục":"❚❚ Tạm dừng"}</button>`}<button class="btn ghost" data-act="plNext">${isRest?"Bỏ nghỉ":"Chuyển bài"} →</button></div>`;
-  $("#player").innerHTML=h;document.querySelectorAll("#player svg.pose").forEach(s=>drawPose(s,0));
+  h+=`<div class="row pl-tools">${E.d&&!PL.easier[st.ex]&&st.k!=="quiz"?`<button class="btn sm ghost" data-act="pleasy">Dễ hơn</button>`:""}${E.res?`<button class="btn sm ghost" data-act="plres">Ghi kết quả${PL.res[st.ex]!=null?": "+PL.res[st.ex]:""}</button>`:""}<button class="btn sm ghost" data-act="ex" data-id="${st.ex}">Hướng dẫn chi tiết</button></div><div id="plResZone"></div>`;
+  $("#plInfo").innerHTML=h;
+  $("#plCtrl").innerHTML=`<button class="btn ghost" data-act="plPrev">← Xem lại</button>${st.k==="reps"?`<button class="btn" data-act="plNext">✓ Xong hiệp</button>`:st.k==="quiz"?`<button class="btn" data-act="plNext">Tiếp</button>`:`<button class="btn ${PL.paused?"":"ghost"}" data-act="plPause">${PL.paused?"▶ Tiếp tục":"❚❚ Tạm dừng"}</button>`}<button class="btn ghost" data-act="plNext">${isRest?"Bỏ nghỉ":"Chuyển bài"} →</button>`;
 }
+/* demo video: DEMO[ex] = [youtubeId, startSec|null, lengthSec, title, channel] (verified); fallback = first VID entry */
+function demoOf(ex){const d=(typeof DEMO!=="undefined")&&DEMO[ex];if(d)return {id:d[0],start:d[1]||0,sec:d[2],t:d[3],c:d[4]};
+  const E=EX[ex];const v=(E&&E.vid||[]).flatMap(k=>VID[k]||[])[0];return v?{id:ytId(v[0]),start:0,t:v[1],c:v[2]}:null;}
+function ytFrame(dm,auto){const p=`playsinline=1&rel=0&modestbranding=1${dm.start?"&start="+dm.start:""}${auto?"&autoplay=1&mute=1":""}`;
+  return `<iframe src="https://www.youtube-nocookie.com/embed/${dm.id}?${p}" title="Video mẫu: ${esc(dm.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;}
+function ytLink(dm){return `https://www.youtube.com/watch?v=${dm.id}${dm.start?"&t="+dm.start+"s":""}`;}
 function finish(){clearInterval(PL.iv);PL.done=true;PL.min=Math.max(1,Math.round((Date.now()-PL.t0)/60000));
   const rated=PL.ses.blocks.filter(b=>b.dose).map(b=>b.ex);PL.rate={};PL.q={};
   $("#player").innerHTML=`<div class="pl-body"><span class="eyebrow">Hoàn thành ✓</span><h1>${esc(PL.ses.title)}</h1><p class="muted">${PL.min} phút. Mỗi buổi hoàn thành là một bước cộng dồn.</p>
@@ -1670,7 +1733,7 @@ document.addEventListener("click",e=>{
     case "plPause":if(!PL)break;if(PL.paused){PL.paused=false;PL.end=Date.now()+PL.left*1000;}else PL.paused=true;drawPlayer();break;
     case "plNext":if(PL){PL.i++;enterStep();}break;
     case "plPrev":if(PL){PL.i=Math.max(0,PL.i-1);while(PL.i>0&&PL.steps[PL.i].k==="rest")PL.i--;enterStep();}break;
-    case "plmedia":if(PL){PL.media=v;if(v==="vid"&&IN_ART){const st=PL.steps[PL.i];const vids=(EX[st.ex].vid||[]).flatMap(k=>VID[k]||[]);if(vids.length){const z=$("#plResZone");z.innerHTML=`<div class="vid">${vids.slice(0,2).map(x=>`<a href="${x[0]}" target="_blank" rel="noopener">▶ ${esc(x[1])}<span>${esc(x[2])}</span></a>`).join("")}</div>`;}PL.media="art";break;}drawPlayer();}break;
+    case "plmedia":if(PL){if(v==="vid"&&IN_ART){const dm=demoOf(PL.steps[PL.i].ex);if(dm)$("#plResZone").innerHTML=`<div class="vid"><a href="${ytLink(dm)}" target="_blank" rel="noopener">▶ Mở video mẫu trên YouTube<span>${esc(dm.t)} · ${esc(dm.c)}</span></a></div>`;break;}PL.media=v;drawPlayer();}break;
     case "pleasy":{const st=PL.steps[PL.i];PL.easier[st.ex]=1;PL.steps.forEach((s,i)=>{if(i>=PL.i&&s.ex===st.ex&&s.k==="work"&&s.secs){s.secs=Math.max(10,Math.round(s.secs*0.7));}});if(st.k==="work"){PL.left=Math.min(PL.left,st.secs);PL.end=Date.now()+PL.left*1000;}drawPlayer();break;}
     case "plres":{const st=PL.steps[PL.i];$("#plResZone").innerHTML=`<div class="row" style="margin-top:6px"><label class="f" style="flex:1">${esc(EX[st.ex].res)}<input type="number" id="plResV" inputmode="decimal" value="${PL.res[st.ex]!=null?PL.res[st.ex]:""}"></label><button class="btn sm" data-act="plresSave" style="align-self:flex-end">Lưu</button></div>`;$("#plResV").focus();break;}
     case "plresSave":{const st=PL.steps[PL.i];const x=parseFloat($("#plResV").value);if(!isNaN(x))PL.res[st.ex]=Math.max(PL.res[st.ex]||0,x);$("#plResZone").innerHTML="";drawPlayer();break;}

@@ -1,0 +1,17 @@
+{
+  "name": "Học viện bóng đá tại nhà",
+  "short_name": "Bóng đá 1-1",
+  "description": "Huấn luyện viên bóng đá cá nhân tại nhà: giáo án mỗi ngày, đồng hồ có tín hiệu, lộ trình 6 giai đoạn.",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E1511",
+  "theme_color": "#1D6A44",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
